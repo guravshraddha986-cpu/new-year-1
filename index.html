@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Days Until New Year</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 50px;
+      background: #f0f8ff;
+      text-align: center;
+    }
+    input[type="date"] {
+      padding: 10px;
+      font-size: 16px;
+    }
+    button {
+      padding: 10px 20px;
+      font-size: 16px;
+      margin-left: 10px;
+      cursor: pointer;
+    }
+    #result {
+      margin-top: 20px;
+      font-size: 20px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Days Until New Year 🎉</h1>
+  <p>Enter a date (YYYY-MM-DD):</p>
+
+  <input type="date" id="dateInput" />
+  <button onclick="calculateDays()">Check</button>
+
+  <div id="result"></div>
+
+  <script>
+    function calculateDays() {
+      const inputDateStr = document.getElementById("dateInput").value;
+      const resultDiv = document.getElementById("result");
+
+      if (!inputDateStr) {
+        resultDiv.textContent = "Please enter a date.";
+        return;
+      }
+
+      const inputDate = new Date(inputDateStr);
+      const year = inputDate.getFullYear() + 1; // Next year
+      const newYearDate = new Date(`${year}-01-01T00:00:00`);
+
+      const msPerDay = 1000 * 60 * 60 * 24;
+      const diffTime = newYearDate - inputDate;
+      const diffDays = Math.ceil(diffTime / msPerDay);
+
+      if (diffDays < 0) {
+        resultDiv.textContent = "The entered date is already past New Year's Day!";
+      } else {
+        resultDiv.textContent = `${diffDays} day(s) left until New Year ${year}! 🎆`;
+      }
+    }
+  </script>
+
+</body>
+</html>
